@@ -50,6 +50,8 @@ test_host_header_127(Ctx) ->
     ExpectHost = add_port(Ctx, "127.0.0.1"),
     verify_host_header(Ctx, "127.0.0.1", ExpectHost, <<"127.0.0.1">>).
 
+-ifndef(GITHUBEXCLUDE).
+
 test_host_header_ipv6(Ctx) ->
     %% Bare ipv6 addresses must be enclosed in square
     %% brackets. ibrowse does the right thing in parsing the URL, but
@@ -77,6 +79,9 @@ test_host_header_ipv6_curl(Ctx) ->
             ?assertEqual(<<"[::1]">>, proplists:get_value(<<"HostTokens">>, Got))
     end.
 
+-endif.
+
+
 url(Ctx, Host, Path) ->
     Port = erlang:integer_to_list(wm_integration_test_util:get_port(Ctx)),
     "http://" ++ Host ++ ":" ++ Port ++ slash(Path).
@@ -99,5 +104,6 @@ verify_host_header(Ctx, Host, ExpectHostHeader, ExpectHostTokens) ->
     Got = wm_echo_host_header:parse_body(Body),
     ?assertEqual(ExpectHostHeader, proplists:get_value(<<"Host">>, Got)),
     ?assertEqual(ExpectHostTokens, proplists:get_value(<<"HostTokens">>, Got)).
+
 
 -endif.
