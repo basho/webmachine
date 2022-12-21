@@ -36,11 +36,21 @@ integration_test_() ->
               {spawn, {with, Ctx, integration_tests()}}
       end]}.
 
+-ifdef(GITHUBEXCLUDE).
+
+integration_tests() ->
+    [fun test_host_header_localhost/1,
+     fun test_host_header_127/1].
+
+-else.
+
 integration_tests() ->
     [fun test_host_header_localhost/1,
      fun test_host_header_127/1,
      fun test_host_header_ipv6/1,
      fun test_host_header_ipv6_curl/1].
+
+-endif.
 
 test_host_header_localhost(Ctx) ->
     ExpectHost = add_port(Ctx, "localhost"),
@@ -49,8 +59,6 @@ test_host_header_localhost(Ctx) ->
 test_host_header_127(Ctx) ->
     ExpectHost = add_port(Ctx, "127.0.0.1"),
     verify_host_header(Ctx, "127.0.0.1", ExpectHost, <<"127.0.0.1">>).
-
--ifndef(GITHUBEXCLUDE).
 
 test_host_header_ipv6(Ctx) ->
     %% Bare ipv6 addresses must be enclosed in square
@@ -78,9 +86,6 @@ test_host_header_ipv6_curl(Ctx) ->
             ?assertEqual(add_port(Ctx, "[::1]"), proplists:get_value(<<"Host">>, Got)),
             ?assertEqual(<<"[::1]">>, proplists:get_value(<<"HostTokens">>, Got))
     end.
-
--endif.
-
 
 url(Ctx, Host, Path) ->
     Port = erlang:integer_to_list(wm_integration_test_util:get_port(Ctx)),
