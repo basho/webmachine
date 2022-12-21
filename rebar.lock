@@ -1,4 +1,0 @@
-[{<<"mochiweb">>,
-  {git,"git://github.com/mochi/mochiweb.git",
-       {ref,"835b107a4da4550080d032623ff6ae9a18d02c37"}},
-  0}].
